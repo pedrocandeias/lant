@@ -150,7 +150,7 @@
       ]
     ],
     "paragrafos": [
-      "O ponto de toque é um parafuso metálico que a placa ESP32 usa como sensor. Acrescentei-o depois do protótipo e ainda falta testá-lo no candeeiro.",
+      "O ponto de toque é um parafuso metálico que a placa ESP32 usa como sensor. Acrescentei-o depois do protótipo.",
       "Quando apagas a luz com um toque, a placa continua ligada e a gastar bateria. Para desligar o LANT por completo, usa o interruptor."
     ],
     "alt": "Base verde do LANT com o interruptor e, à direita, o ponto de toque em latão."

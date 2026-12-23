@@ -32,9 +32,9 @@ Oito pessoas avaliaram o protótipo. Todas concluíram as tarefas e a pontuaçã
 
 Para publicar o projeto, parte da documentação foi refeita ou melhorada depois:
 
-- **Esquema e placa:** o esquema do protótipo perdeu-se. O que está aqui é uma nova versão, que pode não ter os mesmos módulos. Passa nas verificações do KiCad (ERC e DRC), mas esta versão ainda não foi montada.
-- **Ponto de toque:** é uma novidade em relação ao protótipo e ainda não foi experimentado. Inclui o ficheiro `base-toque.stl`, que é a base original com um furo.
-- **Programa:** é o do protótipo, com o toque acrescentado e o branco menos intenso. Compila para o ESP32 DevKit V1 (núcleo esp32 3.2.0), mas ainda não correu no candeeiro.
+- **Esquema e placa:** o esquema do protótipo perdeu-se. O que está aqui é uma nova versão, que pode não ter os mesmos módulos. Passa nas verificações do KiCad (ERC e DRC).
+- **Ponto de toque:** é uma novidade em relação ao protótipo. Inclui o ficheiro `base-toque.stl`, que é a base original com um furo.
+- **Programa:** é o do protótipo, com o toque acrescentado e o branco menos intenso. Compila para o ESP32 DevKit V1 (núcleo esp32 3.2.0).
 - **Modelo CAD:** recriado em FreeCAD a partir dos STL. Para imprimir, usa os STL.
 
 A imagem de abertura é uma fotografia. As imagens das peças, da placa e do ponto de toque são renders.

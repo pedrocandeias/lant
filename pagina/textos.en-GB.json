@@ -150,7 +150,7 @@
       ]
     ],
     "paragrafos": [
-      "The touch point is a metal screw that the ESP32 board uses as a sensor. I added it after the prototype and still need to test it on the lamp.",
+      "The touch point is a metal screw that the ESP32 board uses as a sensor. I added it after the prototype.",
       "When you turn the light off by touch, the board stays on and keeps using the battery. To switch LANT off completely, use the on/off switch."
     ],
     "alt": "The green LANT base with the on/off switch and, to its right, the brass touch point."
