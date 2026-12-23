@@ -1,8 +1,16 @@
 // LANT: candeeiro de ambiente com ESP32 e fita WS2812B.
-// Alterna entre luz branca e "wave light" quando recebe o carácter '1' por Bluetooth.
-// Precisa de um ESP32 original: os S2, S3 e C3 não têm Bluetooth clássico.
+// Ponto de toque (parafuso metálico na base, ligado ao pino D32):
+//   toque curto: liga, ou muda entre luz branca e "wave light"
+//   toque longo (1 s): desliga a luz
+// O carácter '1' recebido por Bluetooth faz o mesmo que um toque curto.
+// Precisa de um ESP32 original: a leitura do toque e o Bluetooth clássico são próprios dele.
 #include <Adafruit_NeoPixel.h>
+
+#define USAR_BLUETOOTH 1   // 0 para usar só o toque
+#if USAR_BLUETOOTH
 #include <BluetoothSerial.h>
+BluetoothSerial SerialBT;
+#endif
 
 #define LED_PLACA 2
 #define LED_PIN     5
@@ -11,7 +19,13 @@
 // perto do limite do conversor MT3608 quando a bateria está fraca.
 #define WHITE_LEVEL 160
 
-BluetoothSerial SerialBT;
+#define TOUCH_PIN   32
+// Fração do valor de repouso: ao tocar, a leitura desce.
+// Se não reagir, sobe TOQUE_INICIO (até 0.90); se disparar sozinho, desce-o.
+#define TOQUE_INICIO 0.75
+#define TOQUE_FIM    0.85
+#define TOQUE_LONGO  1000    // ms
+#define TOQUE_PRESO  10000   // ms até voltar a calibrar, se a leitura ficar presa
 
 unsigned long lastStatusTime = 0;
 
@@ -51,12 +65,23 @@ const uint8_t saturations[numPalettes] = {
   200
 };
 
-bool waveActive = false;
+enum Modo { DESLIGADO, BRANCO, ONDA };
+Modo modo = BRANCO;   // acende em branco quando se liga o interruptor
+
+float repouso = 0;      // leitura sem toque
+float leitura = 0;
+bool tocado = false;
+bool toqueUsado = false; // este toque já fez alguma coisa
+uint8_t confirmacoes = 0;
+unsigned long inicioToque = 0;
+
 unsigned long modeStartTime = 0;
 
 void setup() {
   Serial.begin(115200);
-  SerialBT.begin("ESP32Lamp"); // This name appears when pairing on your phone
+#if USAR_BLUETOOTH
+  SerialBT.begin("ESP32Lamp"); // nome que aparece ao emparelhar o telemóvel
+#endif
   strip.begin();
   strip.show();
   setAllWhite();
@@ -64,32 +89,90 @@ void setup() {
   pinMode(LED_PLACA, OUTPUT);
   digitalWrite(LED_PLACA, HIGH);
 
-  Serial.println("Bluetooth device is ready to pair!");
+  calibrarToque();
 }
 
 void loop() {
-  // Print status every 5 seconds
-  if (millis() - lastStatusTime > 5000) {
-    Serial.println("Lamp is running...");
+  // Leituras do toque no monitor série, para ajustar TOQUE_INICIO
+  if (millis() - lastStatusTime > 1000) {
+    Serial.printf("toque: %.0f, repouso: %.0f, modo: %d\n", leitura, repouso, (int)modo);
     lastStatusTime = millis();
   }
 
-  // Check for data from Bluetooth
+  lerToque();
+
+#if USAR_BLUETOOTH
   // A app envia '1' sem mudança de linha, por isso lê-se carácter a carácter.
   while (SerialBT.available()) {
-    if (SerialBT.read() == '1') {
-      waveActive = !waveActive; // Toggle wave mode
-      if (waveActive) modeStartTime = millis();
-      Serial.println(waveActive ? "Wave ON (Bluetooth toggled)" : "Wave OFF (Bluetooth toggled)");
-    }
+    if (SerialBT.read() == '1') mudarModo();
   }
+#endif
 
-  if (waveActive) {
+  if (modo == ONDA) {
     showPaletteWaves();
-  } else {
+  } else if (modo == BRANCO) {
     setAllWhite();
+  } else {
+    strip.clear();
+    strip.show();
   }
   delay(30);
+}
+
+// Desligado -> branco -> onda -> branco ...
+void mudarModo() {
+  if (modo == BRANCO) {
+    modo = ONDA;
+    modeStartTime = millis();
+  } else {
+    modo = BRANCO;
+  }
+}
+
+void calibrarToque() {
+  float soma = 0;
+  for (int i = 0; i < 20; i++) {
+    soma += touchRead(TOUCH_PIN);
+    delay(10);
+  }
+  repouso = soma / 20;
+}
+
+void lerToque() {
+  leitura = touchRead(TOUCH_PIN);
+  unsigned long agora = millis();
+
+  // Só muda de estado com 2 leituras seguidas, para ignorar ruído
+  bool mudou = tocado ? leitura > repouso * TOQUE_FIM : leitura < repouso * TOQUE_INICIO;
+  confirmacoes = mudou ? confirmacoes + 1 : 0;
+
+  if (confirmacoes >= 2) {
+    confirmacoes = 0;
+    tocado = !tocado;
+    if (tocado) {
+      inicioToque = agora;
+      toqueUsado = false;
+      if (modo == DESLIGADO) {   // liga logo ao tocar
+        mudarModo();
+        toqueUsado = true;
+      }
+    } else if (!toqueUsado) {    // toque curto: atua ao largar
+      mudarModo();
+    }
+  } else if (tocado) {
+    if (!toqueUsado && agora - inicioToque >= TOQUE_LONGO) {
+      modo = DESLIGADO;
+      toqueUsado = true;
+    }
+    if (agora - inicioToque >= TOQUE_PRESO) {
+      repouso = leitura;
+      tocado = false;
+      confirmacoes = 0;
+    }
+  } else if (!mudou) {
+    // Acompanha a humidade e a temperatura: sobe depressa, desce devagar
+    repouso += (leitura - repouso) * (leitura > repouso ? 0.05 : 0.002);
+  }
 }
 
 void setAllWhite() {

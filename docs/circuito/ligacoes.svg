@@ -145,7 +145,7 @@
 <rect x="1360" y="260" width="270" height="400" rx="12" fill="#1c1f26" stroke="none" stroke-width="0"/>
 <rect x="1415" y="280" width="160" height="140" rx="6" fill="#c3c8cf" stroke="#8d949e" stroke-width="2"/>
 <text x="1495" y="360" font-size="28" fill="#1d2733" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">ESP32</text>
-<text x="1545" y="560" font-size="22" fill="#fff" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">DevKit V1</text>
+<text x="1500" y="455" font-size="22" fill="#fff" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">DevKit V1</text>
 <rect x="1465" y="632" width="60" height="40" rx="6" fill="#c3c8cf" stroke="#8d949e" stroke-width="2"/>
 <circle cx="1374" cy="495" r="14" fill="#d9b24c" stroke="none" stroke-width="0"/>
 <circle cx="1374" cy="495" r="7" fill="#2b2b2b" stroke="none" stroke-width="0"/>
@@ -156,6 +156,17 @@
 <circle cx="1374" cy="595" r="14" fill="#d9b24c" stroke="none" stroke-width="0"/>
 <circle cx="1374" cy="595" r="7" fill="#2b2b2b" stroke="none" stroke-width="0"/>
 <text x="1398" y="602" font-size="19" fill="#fff" text-anchor="start" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">D5</text>
+<path d="M1686.0 545.0 L1700 545 L1700 250 L1245 250 L1245.0 258.4" fill="none" stroke="#f7f8fa" stroke-width="18" stroke-linejoin="round" stroke-linecap="butt"/>
+<path d="M1630 545 L1700 545 L1700 250 L1245 250 L1245 292" fill="none" stroke="#8e44ad" stroke-width="8" stroke-linejoin="round" stroke-linecap="butt"/>
+<circle cx="1616" cy="545" r="14" fill="#d9b24c" stroke="none" stroke-width="0"/>
+<circle cx="1616" cy="545" r="7" fill="#2b2b2b" stroke="none" stroke-width="0"/>
+<text x="1592" y="527" font-size="19" fill="#fff" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">D32</text>
+<rect x="1440" y="232" width="120" height="36" rx="14" fill="#e3cfa4" stroke="#b59a63" stroke-width="2"/>
+<text x="1500" y="215" font-size="22" fill="#1d2733" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">1 kΩ</text>
+<circle cx="1245" cy="320" r="34" fill="#c9a24b" stroke="#8f6f2a" stroke-width="4"/>
+<rect x="1225" y="315" width="40" height="10" rx="3" fill="#8f6f2a" stroke="none" stroke-width="0"/>
+<text x="1245" y="390" font-size="24" fill="#1d2733" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">Ponto de toque</text>
+<text x="1245" y="420" font-size="20" fill="#5a6675" text-anchor="middle" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif">parafuso M3 na base</text>
 <rect x="1360" y="695" width="370" height="140" rx="8" fill="#fff" stroke="#c6ccd4" stroke-width="3"/>
 <circle cx="1374" cy="715" r="14" fill="#d9b24c" stroke="none" stroke-width="0"/>
 <circle cx="1374" cy="715" r="7" fill="#2b2b2b" stroke="none" stroke-width="0"/>
@@ -173,7 +184,7 @@
 <rect x="1644" y="732" width="64" height="64" rx="6" fill="#eceff2" stroke="#aab2bc" stroke-width="2"/>
 <circle cx="1676" cy="764" r="22" fill="#7bd15a" stroke="none" stroke-width="0"/>
 <text x="1545" y="872" font-size="24" fill="#1d2733" text-anchor="middle" font-weight="700" font-family="DejaVu Sans, Arial, sans-serif">Fita WS2812B, 17 LEDs</text>
-<rect x="1150" y="950" width="580" height="220" rx="14" fill="#fff" stroke="#d5dae1" stroke-width="2"/>
+<rect x="1150" y="950" width="580" height="252" rx="14" fill="#fff" stroke="#d5dae1" stroke-width="2"/>
 <rect x="1180" y="980" width="46" height="9" rx="4" fill="#d63230" stroke="none" stroke-width="0"/>
 <text x="1246" y="992" font-size="21" fill="#1d2733" text-anchor="start" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif">bateria (3,0 a 4,2 V)</text>
 <rect x="1180" y="1012" width="46" height="9" rx="4" fill="#c2185b" stroke="none" stroke-width="0"/>
@@ -186,6 +197,8 @@
 <text x="1246" y="1120" font-size="21" fill="#1d2733" text-anchor="start" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif">dados a 3,3 V</text>
 <rect x="1180" y="1140" width="46" height="9" rx="4" fill="#2f6fde" stroke="none" stroke-width="0"/>
 <text x="1246" y="1152" font-size="21" fill="#1d2733" text-anchor="start" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif">dados a 5 V, com 330 Ω</text>
+<rect x="1180" y="1172" width="46" height="9" rx="4" fill="#8e44ad" stroke="none" stroke-width="0"/>
+<text x="1246" y="1184" font-size="21" fill="#1d2733" text-anchor="start" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif">toque, com 1 kΩ, sem passar pela placa</text>
 <text x="70" y="1240" font-size="21" fill="#5a6675" text-anchor="start" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif">A posição dos pinos muda entre fabricantes: segue os nomes impressos em cada módulo.</text>
 <text x="70" y="1274" font-size="21" fill="#5a6675" text-anchor="start" font-weight="400" font-family="DejaVu Sans, Arial, sans-serif">Regula o MT3608 para 5,0 V, com um multímetro, antes de ligar o ESP32 e a fita.</text>
 </svg>

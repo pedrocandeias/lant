@@ -1,6 +1,6 @@
 # LANT
 
-Candeeiro de ambiente impresso em 3D, com luz branca e colorida controlada por Bluetooth. Monta-se e desmonta-se à mão, sem parafusos.
+Candeeiro de ambiente impresso em 3D, com luz branca e colorida, controlado com um toque na base. Monta-se e desmonta-se à mão, sem parafusos.
 
 ![Candeeiro LANT aceso sobre uma mesa de madeira](docs/fotos/lant-aceso.jpg)
 
@@ -28,7 +28,8 @@ Oito pessoas avaliaram o protótipo. Todas concluíram as tarefas e a pontuaçã
 
 ## Estado
 
-- **Peças 3D:** os STL são os ficheiros originais do protótipo.
+- **Peças 3D:** os STL são os ficheiros originais do protótipo. A exceção é `base-toque.stl`, a base original com um furo para o ponto de toque.
+- **Ponto de toque:** acrescentado depois do protótipo. A lógica passou em testes simulados, mas a sensibilidade **ainda não foi medida num candeeiro**.
 - **Modelo CAD:** recriado em FreeCAD a partir dos STL. Para imprimir, usa os STL.
 - **Circuito e placa:** o esquema original perdeu-se e foi recriado. Passa nas verificações do KiCad (ERC e DRC), mas **ainda não foi fabricado nem testado**.
 - **Programa:** adaptado do original. Compila para o ESP32 DevKit V1 (núcleo esp32 3.2.0), mas esta versão **ainda não foi testada num candeeiro**.
@@ -43,6 +44,7 @@ A bateria 18650 liga ao módulo de carga TP4056, com proteção e USB-C. Depois 
 |---|---|
 | Dados da fita LED | GPIO 5 (D5), através da placa |
 | Alimentação do ESP32 | VIN (5 V) e GND |
+| Ponto de toque | GPIO 32 (D32), com 1 kΩ em série, sem passar pela placa |
 
 A placa tem 46 × 42 mm e duas faces. Os módulos ligam por cabo, porque as medidas mudam entre fabricantes. O lugar da placa dentro do candeeiro não está definido: as peças originais não têm um suporte para ela.
 
@@ -60,15 +62,34 @@ A placa tem 46 × 42 mm e duas faces. Os módulos ligam por cabo, porque as medi
 - Carrega com o candeeiro desligado e sob vigilância.
 - Desliga o interruptor antes de ligar o ESP32 ao computador por USB.
 
+## Ponto de toque
+
+![Base do candeeiro com o parafuso de toque](docs/renders/toque.jpg)
+
+Um parafuso M3 metálico na base, ligado a um dos pinos capacitivos do ESP32, faz de botão:
+
+| Gesto | O que faz |
+|---|---|
+| Toque curto, com a luz apagada | Liga em luz branca |
+| Toque curto, com a luz acesa | Muda entre luz branca e "wave light" |
+| Toque longo (1 segundo) | Apaga a luz |
+
+Apagar com o toque deixa o ESP32 à espera e continua a gastar bateria. Para desligar mesmo, usa o interruptor.
+
+**Montar o ponto:** imprime `base-toque.stl`, ou abre um furo de 3,2 mm numa base já impressa, a 13 mm do fundo e a 57,5 mm do centro da janela do interruptor, medidos sobre a parede (66° no sentido contrário ao dos ponteiros do relógio, visto de cima). Aperta o parafuso com o terminal de olhal por dentro e leva um fio curto até ao D32, com a resistência de 1 kΩ junto ao pino. Afasta-o dos fios da fita LED e confirma que o parafuso não toca na bateria.
+
+**Afinar:** o programa mede o valor de repouso ao ligar, por isso não toques no ponto nesse momento. O monitor série (115200) mostra as leituras. Se não reagir, sobe `TOQUE_INICIO`; se disparar sozinho, desce-o.
+
 ## Programa
 
 1. No Arduino IDE, instala o suporte para placas **esp32** (Espressif) e a biblioteca **Adafruit NeoPixel**.
 2. Abre `firmware/lant/lant.ino`, escolhe a placa "DOIT ESP32 DEVKIT V1" e carrega.
-3. No telemóvel, emparelha com **ESP32Lamp**.
 
 É preciso um ESP32 original. Os ESP32-S2, S3 e C3 não têm Bluetooth clássico.
 
-O candeeiro acende com luz branca. Cada carácter `1` recebido por Bluetooth alterna entre a luz branca e a "wave light", que percorre sete paletas de cor, com 40 s cada e 3 s de transição. Qualquer aplicação de terminal Bluetooth série serve para o enviar. Não há controlo de intensidade: o brilho do branco define-se em `WHITE_LEVEL`.
+O candeeiro acende com luz branca. A "wave light" percorre sete paletas de cor, com 40 s cada e 3 s de transição.
+
+O Bluetooth é opcional: depois de emparelhar com **ESP32Lamp**, o carácter `1`, enviado por qualquer terminal Bluetooth série, faz o mesmo que um toque curto. Para o retirar, põe `USAR_BLUETOOTH` a 0. Não há controlo de intensidade: o brilho do branco define-se em `WHITE_LEVEL`.
 
 `firmware/testes/toque/` tem uma experiência anterior, com sensor de toque.
 
@@ -76,7 +97,7 @@ O candeeiro acende com luz branca. Cada carácter `1` recebido por Bluetooth alt
 
 1. Imprime as quatro peças.
 2. Cola a fita LED aos dois postes da base.
-3. Encaixa o suporte da bateria, o módulo de carga e o interruptor na base.
+3. Aperta o parafuso de toque e encaixa o suporte da bateria, o módulo de carga e o interruptor na base.
 4. Faz as ligações do diagrama e encaixa o suporte com o ESP32.
 5. Roda o alongamento até prender nas patilhas da base.
 6. Enrosca o abajur.

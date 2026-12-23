@@ -20,6 +20,9 @@ P = {
  'fundo': (3.0, 'espessura do fundo'),
  'z_postes': (186.82, 'topo dos postes da fita LED'),
  'r_poste': (5.0, 'raio dos postes'),
+ 'd_toque': (3.2, 'furo do parafuso M3 de toque (0 = sem furo)'),
+ 'ang_toque': (66.0, 'posição do furo de toque, em graus'),
+ 'z_toque': (13.0, 'altura do furo de toque'),
 }
 p = {k: v[0] for k, v in P.items()}
 Z = V(0, 0, 1)
@@ -105,6 +108,9 @@ def base():
     # pontes do suporte do ESP32
     for x0 in (-20, 16): s = s.fuse(cx(x0, x0+4, -28, 23, f-.5, 43.35).cut(cx(x0-1, x0+5, -23.15, 18.72, 0, 33.35)))
     for x, y in ((-29, 24), (30, -23)): s = s.fuse(cil(p['r_poste'], f-.5, p['z_postes'], x, y))
+    if p['d_toque']:                    # ponto de toque: parafuso metálico ligado ao ESP32
+        a = p['ang_toque']
+        s = s.cut(Part.makeCylinder(p['d_toque']/2, 12, pol(42, a, p['z_toque']), pol(1, a)))
     return s.removeSplitter()
 
 def alongamento():

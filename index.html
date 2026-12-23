@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LANT, candeeiro de ambiente</title>
-<meta name="description" content="Candeeiro de ambiente impresso em 3D, montado sem parafusos, com luz branca e colorida controlada por Bluetooth.">
+<meta name="description" content="Candeeiro de ambiente impresso em 3D, montado sem parafusos, com luz branca e colorida, controlado com um toque na base.">
 <meta property="og:title" content="LANT, candeeiro de ambiente">
 <meta property="og:image" content="https://pedrocandeias.github.io/lant/docs/fotos/lant-aceso.jpg">
 <style>
@@ -38,6 +38,8 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 .pecas{display:grid;grid-template-columns:6fr 7fr;gap:clamp(2rem,6vw,6rem);align-items:center}
 .pecas dl{margin-top:2rem}
 .pecas dt{font-weight:600;font-size:1.2rem;margin-top:1.4rem}
+.gestos{margin:2rem 0}
+.gestos dt{font-weight:600;font-size:1.2rem;margin-top:1.2rem}
 .luz{background:var(--petroleo);color:#eef5f3}
 .modos{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(2rem,6vw,6rem);margin:2.5rem 0 3rem}
 .paletas{display:grid;grid-template-columns:repeat(7,1fr);list-style:none;padding:0}
@@ -89,7 +91,15 @@ footer p+p{margin-top:.7rem}
 <div><h3>Wave light</h3><p>Uma onda percorre os 17 LEDs e passa por sete paletas. Cada uma dura 40 segundos e funde-se com a seguinte em 3.</p></div>
 </div>
 <ul class="paletas" id="paletas"></ul>
-<p style="margin-top:2.5rem">O telemóvel alterna entre os dois modos por Bluetooth, com o nome <strong>ESP32Lamp</strong>.</p>
+</div></section>
+<section class="faixa"><div class="dentro duas">
+<div><h2>Um toque na base muda a luz</h2>
+<dl class="gestos">
+<dt>Toque curto</dt><dd>Liga o candeeiro. Se já estiver aceso, muda entre luz branca e wave light.</dd>
+<dt>Toque longo, de um segundo</dt><dd>Apaga a luz.</dd>
+</dl>
+<p>O ponto de toque é um parafuso metálico ligado a um pino capacitivo do ESP32. Foi acrescentado depois do protótipo e ainda não foi testado num candeeiro.</p></div>
+<img src="docs/renders/toque.jpg" width="1536" height="1024" loading="lazy" alt="Base do LANT com o ponto de toque em latão, ao lado do interruptor">
 </div></section>
 <section class="faixa circuito"><div class="dentro">
 <h2>Uma bateria 18650 e uma placa de ligação</h2>
@@ -106,6 +116,7 @@ footer p+p{margin-top:.7rem}
 <li>Instala no Arduino IDE o suporte para ESP32 e a biblioteca Adafruit NeoPixel, e carrega o programa.</li>
 <li>Regula o conversor MT3608 para 5,0 V.</li>
 <li>Liga os módulos à placa, seguindo o diagrama.</li>
+<li>Aperta o parafuso de toque na base e liga-o ao pino D32, com a resistência de 1 kΩ.</li>
 <li>Cola a fita LED aos postes e encaixa a bateria, o módulo de carga e o interruptor na base.</li>
 <li>Encaixa o suporte com o ESP32, roda o alongamento até prender e enrosca o abajur.</li>
 </ol>
