@@ -28,11 +28,16 @@ Oito pessoas avaliaram o protótipo. Todas concluíram as tarefas e a pontuaçã
 
 ## Estado
 
-- **Peças 3D:** os STL são os ficheiros originais do protótipo. A exceção é `base-toque.stl`, a base original com um furo para o ponto de toque.
-- **Ponto de toque:** acrescentado depois do protótipo. A lógica passou em testes simulados, mas a sensibilidade **ainda não foi medida num candeeiro**.
+**O LANT foi construído e funciona.** O protótipo completo, com luz, bateria recarregável, interruptor e controlo por Bluetooth, é o da fotografia no início e foi o que as oito pessoas usaram nos testes. Os STL são os ficheiros desse protótipo.
+
+Para publicar o projeto, parte da documentação foi refeita ou melhorada depois:
+
+- **Esquema e placa:** o esquema do protótipo perdeu-se. O que está aqui é uma nova versão, que pode não ter os mesmos módulos. Passa nas verificações do KiCad (ERC e DRC), mas esta versão ainda não foi montada.
+- **Ponto de toque:** é uma novidade em relação ao protótipo e ainda não foi experimentado. Inclui o ficheiro `base-toque.stl`, que é a base original com um furo.
+- **Programa:** é o do protótipo, com o toque acrescentado e o branco menos intenso. Compila para o ESP32 DevKit V1 (núcleo esp32 3.2.0), mas ainda não correu no candeeiro.
 - **Modelo CAD:** recriado em FreeCAD a partir dos STL. Para imprimir, usa os STL.
-- **Circuito e placa:** o esquema original perdeu-se e foi recriado. Passa nas verificações do KiCad (ERC e DRC), mas **ainda não foi fabricado nem testado**.
-- **Programa:** adaptado do original. Compila para o ESP32 DevKit V1 (núcleo esp32 3.2.0), mas esta versão **ainda não foi testada num candeeiro**.
+
+A imagem de abertura é uma fotografia. As imagens das peças, da placa e do ponto de toque são renders.
 
 ## Circuito
 
