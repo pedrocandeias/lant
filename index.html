@@ -134,7 +134,7 @@ const b=document.getElementById('onda'),c=document.getElementById('tela'),x=c.ge
 let ligado=false,t0=0;
 function led(i,t){const T=6000,F=1500,n=Math.floor(t/T)%7,a=P[n],d=P[(n+1)%7],f=Math.max(0,(t%T-(T-F))/F),v=calmo?.9:.72+.28*Math.sin(t/300+i*.5),u=i/16;
  const A=cor(a[0]+(a[1]-a[0])*u,a[2],v),B=cor(d[0]+(d[1]-d[0])*u,d[2],v);return A.map((q,k)=>q*(1-f)+B[k]*f)}
-function pinta(agora){if(!ligado)return;const t=agora-t0;
+function pinta(agora){if(!ligado)return;const t=Math.max(0,agora-t0);
  // a fita sobe por um poste e desce pelo outro
  const e=x.createLinearGradient(0,88,0,0),r=x.createLinearGradient(0,0,0,88);
  for(let i=0;i<9;i++){e.addColorStop(i/8,css(led(i,t)));r.addColorStop(i/8,css(led(8+i,t)))}
