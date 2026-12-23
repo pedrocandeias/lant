@@ -1,0 +1,20 @@
+# Material original, só local (relatório, fotografias de participantes, APK)
+_arquivo/
+
+# Credenciais e pacotes assinados
+.env
+*.apk
+*.keystore
+
+# Compilação e sistema
+build/
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# KiCad e FreeCAD, ficheiros locais
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.FCBak
+*.FCStd1

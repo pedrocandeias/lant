@@ -1,0 +1,19 @@
+Grupo,Ref,Qtd,Componente,Especificação,Footprint,Notas
+PCB,U1,1,74AHCT125,"Buffer de 4 canais, DIP-14, 5 V",Package_DIP:DIP-14_W7.62mm,"Converte o sinal de dados de 3,3 V para 5 V. Tem de ser AHCT ou HCT"
+PCB,R1,1,Resistência,"330 Ω, 1/4 W",Resistor_THT,Em série com os dados da fita
+PCB,C1,1,Condensador eletrolítico,"1000 µF, 10 V, Ø10 mm, passo 5 mm",Capacitor_THT:CP_Radial_D10.0mm_P5.00mm,Respeitar a polaridade
+PCB,C2,1,Condensador cerâmico,"100 nF, passo 5 mm",Capacitor_THT,Junto à alimentação de U1
+PCB,"J1, J2",2,Conector JST XH de 2 pinos,"2,5 mm",Connector_JST,Módulo de carga e interruptor
+PCB,J3,1,Conector JST XH de 4 pinos,"2,5 mm",Connector_JST,Conversor MT3608
+PCB,"J4, J5",2,Conector JST XH de 3 pinos,"2,5 mm",Connector_JST,ESP32 e fita LED
+Módulos,U4,1,ESP32 DevKit V1,"ESP32 original (WROOM-32), com Bluetooth clássico",,Os ESP32-S2/S3/C3 não servem
+Módulos,U2,1,Módulo de carga TP4056 com proteção,"USB-C, 1 A, com DW01",,Escolher a versão com saídas OUT+ e OUT−
+Módulos,U3,1,Conversor elevador MT3608,"Entrada de 2 a 24 V, 2 A máx.",,"Regular para 5,0 V antes de ligar"
+Módulos,DS1,1,Fita de LEDs WS2812B,"5 V, 17 LEDs",,Colada aos dois postes da base
+Alimentação,BT1,1,Bateria 18650,"Iões de lítio, 3,7 V, de marca conhecida",,Nunca ligar com a polaridade trocada
+Alimentação,,1,Suporte para uma 18650,Cerca de 78 × 21 mm,,Cabe no canal da base
+Alimentação,SW1,1,Interruptor basculante,"2 terminais, 3 A ou mais",,"A janela da base mede 14 × 8,5 mm"
+Impressão 3D,,1,Base,PETG,,base.stl
+Impressão 3D,,1,Alongamento,PETG,,alongamento.stl
+Impressão 3D,,1,Suporte do ESP32,PETG,,suporte-esp32.stl
+Impressão 3D,,1,Abajur,PLA ou PHA branco,,abajur.stl

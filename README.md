@@ -1,0 +1,100 @@
+# LANT
+
+Candeeiro de ambiente impresso em 3D, com luz branca e colorida controlada por Bluetooth. Monta-se e desmonta-se à mão, sem parafusos.
+
+![Candeeiro LANT aceso sobre uma mesa de madeira](docs/fotos/lant-aceso.jpg)
+
+Página do projeto: <https://pedrocandeias.github.io/lant/>
+
+## O projeto
+
+O LANT foi desenvolvido em 2025 no Mestrado em Design e Desenvolvimento de Produto do IPCA, na unidade curricular de Ergonomia e Usabilidade. Explora duas ideias: uma luz que muda o ambiente de uma divisão e um objeto que qualquer pessoa consegue abrir e reparar.
+
+A forma nasceu de imagens geradas por inteligência artificial, convertidas para 3D no Meshy.AI e depois redesenhadas no Fusion 360 para poderem ser impressas e montadas.
+
+| Elemento | Função | Material |
+|---|---|---|
+| Abajur | Difunde a luz. As 24 nervuras dão aderência para enroscar | PLA ou PHA |
+| Alongamento | Protege a eletrónica e liga a base ao abajur | PETG |
+| Base | Guarda a bateria, a carga e o interruptor. Os postes seguram a fita LED | PETG |
+
+O conjunto mede 200 mm de altura e 160 mm de diâmetro. No interior há ainda um suporte para o ESP32.
+
+![Vista explodida do candeeiro](docs/renders/explodida.jpg)
+
+### Testes com utilizadores
+
+Oito pessoas avaliaram o protótipo. Todas concluíram as tarefas e a pontuação média na escala SUS foi de 94,1 em 100. Seis preferiram a "wave light". A mediana foi de 20 s para enroscar o abajur e de 18,5 s para o retirar. Ficaram por fazer uma rosca mais fácil de alinhar e mais cores.
+
+## Estado
+
+- **Peças 3D:** os STL são os ficheiros originais do protótipo.
+- **Modelo CAD:** recriado em FreeCAD a partir dos STL. Para imprimir, usa os STL.
+- **Circuito e placa:** o esquema original perdeu-se e foi recriado. Passa nas verificações do KiCad (ERC e DRC), mas **ainda não foi fabricado nem testado**.
+- **Programa:** adaptado do original. Compila para o ESP32 DevKit V1 (núcleo esp32 3.2.0), mas esta versão **ainda não foi testada num candeeiro**.
+
+## Circuito
+
+![Diagrama de ligações](docs/circuito/ligacoes.png)
+
+A bateria 18650 liga ao módulo de carga TP4056, com proteção e USB-C. Depois do interruptor, o conversor MT3608 eleva a tensão para 5 V, que alimenta o ESP32 e os 17 LEDs. Um 74AHCT125 converte o sinal de dados de 3,3 V para 5 V.
+
+| Ligação | Pino |
+|---|---|
+| Dados da fita LED | GPIO 5 (D5), através da placa |
+| Alimentação do ESP32 | VIN (5 V) e GND |
+
+A placa tem 46 × 42 mm e duas faces. Os módulos ligam por cabo, porque as medidas mudam entre fabricantes. O lugar da placa dentro do candeeiro não está definido: as peças originais não têm um suporte para ela.
+
+- [Esquema em PDF](docs/circuito/esquema.pdf)
+- [Lista de componentes](pcb/BOM.csv)
+- [Gerbers para fabrico](pcb/fabrico/lant-gerbers.zip)
+
+![Render da placa](docs/renders/pcb.jpg)
+
+### Segurança
+
+- Regula o MT3608 para 5,0 V, com um multímetro, **antes** de ligar o ESP32 e a fita.
+- Confirma a polaridade da 18650. Uma bateria invertida pode destruir o módulo e incendiar-se.
+- Usa uma bateria de marca conhecida e um módulo TP4056 com proteção.
+- Carrega com o candeeiro desligado e sob vigilância.
+- Desliga o interruptor antes de ligar o ESP32 ao computador por USB.
+
+## Programa
+
+1. No Arduino IDE, instala o suporte para placas **esp32** (Espressif) e a biblioteca **Adafruit NeoPixel**.
+2. Abre `firmware/lant/lant.ino`, escolhe a placa "DOIT ESP32 DEVKIT V1" e carrega.
+3. No telemóvel, emparelha com **ESP32Lamp**.
+
+É preciso um ESP32 original. Os ESP32-S2, S3 e C3 não têm Bluetooth clássico.
+
+O candeeiro acende com luz branca. Cada carácter `1` recebido por Bluetooth alterna entre a luz branca e a "wave light", que percorre sete paletas de cor, com 40 s cada e 3 s de transição. Qualquer aplicação de terminal Bluetooth série serve para o enviar. Não há controlo de intensidade: o brilho do branco define-se em `WHITE_LEVEL`.
+
+`firmware/testes/toque/` tem uma experiência anterior, com sensor de toque.
+
+## Montagem
+
+1. Imprime as quatro peças.
+2. Cola a fita LED aos dois postes da base.
+3. Encaixa o suporte da bateria, o módulo de carga e o interruptor na base.
+4. Faz as ligações do diagrama e encaixa o suporte com o ESP32.
+5. Roda o alongamento até prender nas patilhas da base.
+6. Enrosca o abajur.
+
+![As quatro peças do candeeiro](docs/renders/pecas.jpg)
+
+## Pastas
+
+```
+firmware/     programa do ESP32
+modelos-3d/   stl (para imprimir) e cad (FreeCAD, STEP e o script que gera o modelo)
+pcb/          projeto KiCad, lista de componentes e ficheiros de fabrico
+docs/         fotografias, renders e circuito
+index.html    página do projeto
+```
+
+O modelo gera-se com `freecad modelos-3d/cad/gerar_modelo.py`. As medidas principais estão no início do script. A folha "Parametros" do FCStd é só de consulta.
+
+## Licença
+
+© 2025-2026 Pedro Candeias. [Creative Commons Atribuição 4.0 Internacional](LICENSE) (CC BY 4.0): podes usar, alterar e partilhar, desde que indiques o autor.
