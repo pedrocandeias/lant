@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LANT, candeeiro de ambiente</title>
-<meta name="description" content="Candeeiro de ambiente impresso em 3D, montado sem parafusos, com luz branca e colorida, controlado com um toque na base.">
-<meta property="og:title" content="LANT, candeeiro de ambiente">
+<title>LANT · Candeeiro de mesa impresso em 3D</title>
+<meta name="description" content="O LANT é um candeeiro de mesa impresso em 3D. Desmonta-se sem ferramentas e permite alternar entre luz branca e luz colorida com um toque na base.">
+<link rel="canonical" href="https://pedrocandeias.github.io/lant/">
+<link rel="alternate" hreflang="pt-PT" href="https://pedrocandeias.github.io/lant/">
+<link rel="alternate" hreflang="en" href="https://pedrocandeias.github.io/lant/en.html">
+<meta property="og:title" content="LANT · Candeeiro de mesa impresso em 3D">
+<meta property="og:description" content="O LANT é um candeeiro de mesa impresso em 3D. Desmonta-se sem ferramentas e permite alternar entre luz branca e luz colorida com um toque na base.">
 <meta property="og:image" content="https://pedrocandeias.github.io/lant/docs/fotos/lant-aceso.jpg">
 <style>
 :root{--noite:#1c1c1e;--petroleo:#0b4447;--petroleo-claro:#8fc9c6;--difusor:#e9eeec;--tinta:#142a2b;--madeira:#b98a63}
@@ -22,8 +26,12 @@ p{max-width:62ch}
 .faixa{padding:clamp(3.5rem,8vw,7rem) clamp(1.25rem,6vw,6rem)}
 .dentro{max-width:78rem;margin:auto}
 .abertura{background:var(--noite);color:#f2f4f2;overflow:hidden;position:relative}
-.todos-projetos{display:inline-flex;align-items:center;gap:.5em;font-size:1rem;line-height:1;font-weight:600;text-decoration:none;padding:.7em 1.1em;position:absolute;z-index:2;top:1.5rem;left:clamp(1.25rem,6vw,6rem);border-radius:2rem;background:#1c1c1ecc;border:1px solid #f2f4f266}
+.todos-projetos{display:inline-flex;align-items:center;gap:.5em;font-size:1rem;line-height:1;font-weight:600;text-decoration:none;padding:.7em 1.1em;border-radius:2rem;background:#1c1c1ecc;border:1px solid #f2f4f266}
 .todos-projetos:hover{background:#f2f4f2;color:var(--noite)}
+.topo{position:absolute;z-index:2;top:1.5rem;inset-inline:clamp(1.25rem,6vw,6rem);display:flex;justify-content:space-between;gap:1rem}
+.idiomas{display:flex;border-radius:2rem;background:#1c1c1ecc;border:1px solid #f2f4f266;padding:3px}
+.idiomas a{padding:.45em .9em;border-radius:2rem;font-weight:600;line-height:1.2;text-decoration:none}
+.idiomas a[aria-current]{background:#f2f4f2;color:var(--noite)}
 .abertura .dentro{display:grid;grid-template-columns:minmax(18rem,5fr) 8fr;align-items:center;max-width:none}
 .texto{padding:3rem 0 3rem clamp(1.25rem,6vw,6rem);position:relative;z-index:1}
 h1{font-size:clamp(4.5rem,11vw,9.5rem);line-height:.9;font-weight:300;letter-spacing:.02em}
@@ -36,8 +44,8 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 .foto canvas{position:absolute;left:52%;top:11%;width:46%;height:44%;mix-blend-mode:multiply;opacity:0;transition:opacity .6s;clip-path:polygon(4.6% 8.5%,8% 7.5%,50% 5.8%,89% 6%,92.3% 7.6%,91.8% 89%,84% 93.8%,68% 96.2%,50% 96.8%,38% 96.4%,26% 95.4%,10% 90%,5.4% 87%)}
 .foto canvas.on{opacity:1}
 .pecas{display:grid;grid-template-columns:6fr 7fr;gap:clamp(2rem,6vw,6rem);align-items:center}
-.pecas dl{margin-top:2rem}
-.pecas dt{font-weight:600;font-size:1.2rem;margin-top:1.4rem}
+.corrido p{margin-top:1.3rem}
+.corrido .modos p{margin-top:.3rem}
 .gestos{margin:2rem 0}
 .gestos dt{font-weight:600;font-size:1.2rem;margin-top:1.2rem}
 .luz{background:var(--petroleo);color:#eef5f3}
@@ -50,99 +58,99 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
 .aviso{border-left:.4rem solid var(--madeira);padding:.2rem 0 .2rem 1.3rem;margin-top:1.8rem}
 .montar{background:#fff}
-.montar ol{padding-left:1.4rem;margin:2rem 0 0;max-width:66ch}
-.montar li{padding:.45rem 0 .45rem .5rem}
-.montar li::marker{font-weight:600;color:var(--petroleo)}
-.ficheiros{list-style:none;padding:0;margin-top:2rem}
+.montar ol{padding-left:1.4rem;margin:0;max-width:66ch}
+.montar ol li{padding:0 0 1.4rem .5rem}
+.montar ol li::marker{font-weight:600;color:var(--petroleo)}
+.ficheiros{list-style:none;padding:0}
 .ficheiros li{padding:.4rem 0}
-.testes p{margin-top:1.3rem}
+.resultados{margin-top:2rem}
+.resultados dl{margin-top:.8rem}
+.resultados dl div{display:flex;justify-content:space-between;gap:1.5rem;padding:.6rem 0;border-top:1px solid #142a2b33}
+.resultados dd{font-weight:600;white-space:nowrap}
+.construir{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,6vw,6rem);margin-top:2.5rem}
+.construir h3+p,.construir h3+ul{margin-top:.5rem}
+.lado>*+*{margin-top:2rem}
+.lado .aviso{margin-top:0}
+code{font-size:.95em}
 footer{background:var(--noite);color:#d5dbd9}
 footer p+p{margin-top:.7rem}
-@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
+@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos,.construir{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto canvas{transition:none}}
 </style>
 </head>
 <body>
-<header class="abertura"><a class="todos-projetos" href="https://pedrocandeias.github.io/"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Todos os projetos</a><div class="dentro">
+<header class="abertura"><nav class="topo"><a class="todos-projetos" href="https://pedrocandeias.github.io/"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3 2 8l5 5M2 8h12"/></svg>Todos os projetos</a><div class="idiomas" role="group" aria-label="Idioma"><a href="index.html" lang="pt-PT" hreflang="pt-PT" aria-label="Português" aria-current="page">PT</a><a href="en.html" lang="en-GB" hreflang="en-GB" aria-label="English">EN</a></div></nav><div class="dentro">
 <div class="texto">
 <h1>LANT</h1>
-<p>Candeeiro de ambiente impresso em 3D, que se monta e desmonta sem parafusos.</p>
-<button type="button" id="onda" aria-pressed="false">Ligar a wave light</button>
-<small>Simulação sobre a fotografia do protótipo, com as cores do programa. As paletas mudam mais depressa do que no candeeiro.</small>
+<p>O LANT é um candeeiro de mesa que desenhei e imprimi em 3D. Funciona a bateria e desmonta-se sem ferramentas.</p>
+<button type="button" id="onda" aria-pressed="false">Ver a luz colorida</button>
+<small>Nesta simulação, as cores mudam mais depressa do que no candeeiro.</small>
 </div>
-<div class="foto"><img src="docs/fotos/lant-aceso.jpg" width="1600" height="1577" alt="Candeeiro LANT aceso com luz branca, sobre uma mesa de madeira, ao lado de uma taça de comida"><canvas id="tela" width="92" height="88" aria-hidden="true"></canvas></div>
+<div class="foto"><img src="docs/fotos/lant-aceso.jpg" width="1600" height="1577" alt="O LANT aceso sobre uma mesa de madeira. A luz branca atravessa o abajur ondulado e ilumina a mesa."><canvas id="tela" width="92" height="88" aria-hidden="true"></canvas></div>
 </div></header>
 <main>
 <section class="faixa"><div class="dentro pecas">
-<img src="docs/renders/explodida.jpg" width="1200" height="1520" loading="lazy" alt="Vista explodida: abajur branco, alongamento, ESP32, suporte e base com a bateria">
-<div>
-<h2>Três elementos que se abrem à mão</h2>
-<dl>
-<dt>Abajur</dt><dd>24 nervuras que difundem a luz e dão aderência aos dedos. Enrosca no alongamento.</dd>
-<dt>Alongamento</dt><dd>Protege a eletrónica e encaixa na base com quatro patilhas.</dd>
-<dt>Base</dt><dd>Guarda a bateria, a carga por USB-C e o interruptor. Dois postes seguram a fita LED e um suporte segura o ESP32.</dd>
-</dl>
-<p style="margin-top:2rem">Se uma peça falhar, troca-se só essa peça. O candeeiro mede 200 mm de altura e 160 mm de diâmetro.</p>
-</div></div></section>
-<section class="faixa luz"><div class="dentro">
-<h2>Luz branca para ver, wave light para estar</h2>
-<div class="modos">
-<div><h3>Luz branca</h3><p>É o modo em que o candeeiro acende.</p></div>
-<div><h3>Wave light</h3><p>Uma onda percorre os 17 LEDs e passa por sete paletas. Cada uma dura 40 segundos e funde-se com a seguinte em 3.</p></div>
-</div>
+<img src="docs/renders/explodida.jpg" width="1200" height="1520" loading="lazy" alt="O LANT desmontado. De cima para baixo, veem-se o abajur branco, o anel verde, a placa ESP32, o suporte e a base com a bateria.">
+<div class="corrido"><h2>Como se abre o LANT?</h2>
+<p>Começa por desenroscar o abajur branco. As 24 ondulações verticais ajudam a segurá-lo enquanto o rodas.</p>
+<p>Depois, roda o anel verde que une o abajur à base. Assim que o retiras, tens acesso à bateria e aos restantes componentes.</p>
+<p>Se uma das peças impressas se partir, basta voltar a imprimi-la.</p></div>
+</div></section>
+<section class="faixa luz"><div class="dentro corrido">
+<h2>Luz branca ou luz colorida?</h2>
+<p>O abajur branco suaviza a luz dos LED. Para escolheres entre os dois modos, toca no ponto metálico da base.</p>
+<div class="modos"><div><h3>Luz branca</h3><p>Quando ligas o LANT, a luz é branca e mantém-se constante.</p></div><div><h3>Luz colorida (Wave Light)</h3><p>A luz parece percorrer o abajur como uma onda. Para criar esse efeito, programei os 17 LED para variarem de intensidade em sequência.</p></div></div>
 <ul class="paletas" id="paletas"></ul>
+<p>O LANT percorre sete combinações de cores. Cada uma dura 40 segundos e a transição para a seguinte demora três segundos.</p>
 </div></section>
 <section class="faixa"><div class="dentro duas">
-<div><h2>Um toque na base muda a luz</h2>
-<dl class="gestos">
-<dt>Toque curto</dt><dd>Liga o candeeiro. Se já estiver aceso, muda entre luz branca e wave light.</dd>
-<dt>Toque longo, de um segundo</dt><dd>Apaga a luz.</dd>
-</dl>
-<p>O ponto de toque é um parafuso metálico ligado a um pino capacitivo do ESP32. Foi acrescentado depois do protótipo e ainda não foi testado num candeeiro.</p></div>
-<img src="docs/renders/toque.jpg" width="1536" height="1024" loading="lazy" alt="Base do LANT com o ponto de toque em latão, ao lado do interruptor">
+<div class="corrido"><h2>Um toque para mudar a luz</h2>
+<dl class="gestos"><dt>Toque curto</dt><dd>Acende o LANT. Se já estiver aceso, muda entre a luz branca e a luz colorida.</dd><dt>Toque longo, de um segundo</dt><dd>Apaga a luz.</dd></dl>
+<p>O ponto de toque é um parafuso metálico que a placa ESP32 usa como sensor. Acrescentei-o depois do protótipo e ainda falta testá-lo no candeeiro.</p>
+<p>Quando apagas a luz com um toque, a placa continua ligada e a gastar bateria. Para desligar o LANT por completo, usa o interruptor.</p></div>
+<img src="docs/renders/toque.jpg" width="1536" height="1024" loading="lazy" alt="Base verde do LANT com o interruptor e, à direita, o ponto de toque em latão.">
+</div></section>
+<section class="faixa montar"><div class="dentro duas">
+<div class="corrido"><h2>O que aprendi com os testes</h2>
+<p>Pedi a oito pessoas que montassem e usassem o protótipo. Todas concluíram as tarefas e seis preferiram a luz colorida.</p>
+<p>Quero melhorar o encaixe do abajur para que seja mais fácil acertar com a rosca à primeira. Também quero acrescentar novas combinações de cores.</p>
+<div class="resultados"><h3>Resultados dos testes</h3><dl><div><dt>Pontuação média no questionário de usabilidade (SUS)</dt><dd>94,1 em 100</dd></div><div><dt>Tempo mediano para enroscar o abajur</dt><dd>20 segundos</dd></div><div><dt>Tempo mediano para retirar o abajur</dt><dd>18,5 segundos</dd></div></dl></div></div>
+<img src="docs/renders/pecas.jpg" width="1536" height="800" loading="lazy" alt="Da esquerda para a direita, as quatro peças impressas em 3D são o abajur, o anel de ligação, a base e o suporte da placa ESP32.">
 </div></section>
 <section class="faixa circuito"><div class="dentro">
-<h2>Uma bateria 18650 e uma placa de ligação</h2>
-<figure class="larga"><img src="docs/circuito/ligacoes.svg" width="1800" height="1330" loading="lazy" alt="Diagrama: bateria 18650, módulo TP4056, interruptor, conversor MT3608, ESP32 e fita WS2812B ligados à placa LANT"></figure>
-<div class="duas">
-<img src="docs/renders/pcb.jpg" width="1536" height="1024" loading="lazy" alt="Render da placa LANT com conectores, circuito integrado e condensador">
-<div><h3>Circuito recriado</h3><p>O esquema original perdeu-se. Este foi refeito a partir do programa e das peças, passou nas verificações do KiCad e ainda não foi montado nem testado.</p>
-<div class="aviso"><p>Regula o MT3608 para 5,0 V antes de ligar o ESP32 e a fita. Confirma a polaridade da bateria e não deixes o candeeiro a carregar sem vigilância.</p></div>
-</div></div></div></section>
-<section class="faixa montar"><div class="dentro">
-<h2>Montar um LANT</h2>
-<ol>
-<li>Imprime a base, o alongamento e o suporte em PETG, e o abajur em PLA ou PHA branco.</li>
-<li>Instala no Arduino IDE o suporte para ESP32 e a biblioteca Adafruit NeoPixel, e carrega o programa.</li>
-<li>Regula o conversor MT3608 para 5,0 V.</li>
-<li>Liga os módulos à placa, seguindo o diagrama.</li>
-<li>Aperta o parafuso de toque na base e liga-o ao pino D32, com a resistência de 1 kΩ.</li>
-<li>Cola a fita LED aos postes e encaixa a bateria, o módulo de carga e o interruptor na base.</li>
-<li>Encaixa o suporte com o ESP32, roda o alongamento até prender e enrosca o abajur.</li>
-</ol>
-<ul class="ficheiros">
-<li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/stl">Peças para imprimir (STL)</a></li>
-<li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/cad">Modelo FreeCAD e STEP</a></li>
-<li><a href="https://github.com/pedrocandeias/lant/tree/main/pcb">Placa KiCad, Gerbers e lista de componentes</a></li>
-<li><a href="https://github.com/pedrocandeias/lant/tree/main/firmware/lant">Programa do ESP32</a></li>
-</ul></div></section>
-<section class="faixa testes"><div class="dentro duas">
-<div><h2>Testado por oito pessoas</h2>
-<p>Todas concluíram as tarefas de uso e montagem. A pontuação média na escala de usabilidade SUS foi de 94,1 em 100, e seis das oito preferiram a wave light.</p>
-<p>Enroscar o abajur levou 20 segundos e retirá-lo 18,5 (medianas). Ficaram duas melhorias por fazer: uma rosca mais fácil de alinhar e mais cores.</p></div>
-<img src="docs/renders/pecas.jpg" width="1536" height="800" loading="lazy" alt="As quatro peças impressas: abajur, alongamento, base e suporte do ESP32">
+<div class="duas"><div class="corrido"><h2>Por dentro do candeeiro</h2>
+<p>Na base ficam a bateria, o interruptor e a entrada USB-C para carregar o candeeiro. Duas hastes verticais seguram a fita de LED.</p>
+<p>A placa ESP32 deteta o toque na base e controla a cor e a intensidade da luz. Também pode receber comandos do telemóvel por Bluetooth.</p></div>
+<img src="docs/renders/pcb.jpg" width="1536" height="1024" loading="lazy" alt="Modelo 3D da placa de ligação do LANT, com os conectores para os componentes eletrónicos."></div>
+<figure class="larga"><img src="docs/circuito/ligacoes.svg" width="1800" height="1330" loading="lazy" alt="Esquema das ligações entre a bateria, o módulo de carga, o interruptor, o conversor de tensão, a placa ESP32 e a fita de LED."></figure>
 </div></section>
+<section class="faixa montar"><div class="dentro">
+<h2>Como construir um LANT</h2>
+<p style="margin-top:1.3rem">O candeeiro mede 20 cm de altura e 16 cm de diâmetro.</p>
+<div class="construir">
+<ol><li><h3>Imprime as quatro peças</h3><p>Usa PLA ou PHA branco para o abajur e PETG para a base, o anel de ligação e o suporte da placa ESP32. O ficheiro do anel chama-se <code>alongamento.stl</code> e o da base, já com o furo para o ponto de toque, <code>base-toque.stl</code>.</p></li>
+<li><h3>Programa a placa ESP32</h3><p>No Arduino IDE, instala o suporte para placas ESP32 e a biblioteca Adafruit NeoPixel. Abre o ficheiro <code>lant.ino</code>, seleciona a placa DOIT ESP32 DEVKIT V1 e carrega o programa.</p></li>
+<li><h3>Prepara o circuito</h3><p>Antes de ligares a placa ESP32 e a fita de LED, regula a saída do conversor MT3608 para 5,0 V e confirma a tensão com um multímetro. Segue o esquema de ligações.</p></li>
+<li><h3>Monta a base</h3><p>Aperta o parafuso de toque na base e liga-o ao pino D32 da placa ESP32, com a resistência de 1 kΩ. Cola a fita de LED às duas hastes. Encaixa na base o suporte da bateria, o módulo de carga e o interruptor. Coloca a placa ESP32 no respetivo suporte e encaixa o conjunto na base.</p></li>
+<li><h3>Fecha o candeeiro</h3><p>Encaixa o anel de ligação na base e roda-o até ficar preso nas quatro patilhas. Por fim, enrosca o abajur no anel.</p></li></ol>
+<div class="lado">
+<div class="aviso"><h3>Cuidados com a bateria</h3><p>Confirma a posição dos polos positivo e negativo antes de colocares a bateria 18650. Desliga o candeeiro para o carregar e mantém-no sob vigilância durante a carga.</p></div>
+<div><h3>Como mudar a luz pelo telemóvel</h3><p>Emparelha o telemóvel com o dispositivo <strong>ESP32Lamp</strong>. Abre uma aplicação de terminal Bluetooth série e liga-te ao candeeiro. Envia 1 para ativar a luz colorida e volta a enviar 1 para regressar à luz branca.</p></div>
+<div><h3>Ficheiros do projeto</h3><ul class="ficheiros"><li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/stl">Peças para impressão 3D (STL)</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/cad">Modelo 3D (FreeCAD e STEP)</a></li><li><a href="https://github.com/pedrocandeias/lant/blob/main/docs/circuito/esquema.pdf">Esquema elétrico (PDF)</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/pcb">Placa de circuito impresso (KiCad e Gerber) e lista de componentes</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/firmware/lant">Programa para o ESP32</a></li></ul></div>
+</div></div></div></section>
 </main>
 <footer class="faixa"><div class="dentro">
-<p>LANT, de Pedro Candeias. Projeto do Mestrado em Design e Desenvolvimento de Produto do IPCA, 2025.</p>
-<p>Licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a>. <a href="https://github.com/pedrocandeias/lant">Repositório no GitHub</a>.</p>
+<p>LANT, de Pedro Candeias.</p>
+<p><a href="https://creativecommons.org/licenses/by/4.0/deed.pt">Creative Commons Atribuição 4.0</a></p>
+<p><a href="https://github.com/pedrocandeias/lant">Ver o projeto no GitHub</a></p>
 </div></footer>
 <script>
-// Mesmas paletas do programa do ESP32: [matiz inicial, matiz final, saturação, nome]
-const P=[[160,200,220,'Verde-água'],[40,60,240,'Amarelo'],[90,130,180,'Verde'],[300,340,180,'Rosa'],[250,280,180,'Violeta'],[180,210,200,'Azul'],[25,35,200,'Laranja']];
+// Mesmas paletas do programa do ESP32: [matiz inicial, matiz final, saturação]
+const CORES=["Verde-água", "Amarelo", "Verde", "Rosa", "Violeta", "Azul", "Laranja"];
+const P=[[160,200,220],[40,60,240],[90,130,180],[300,340,180],[250,280,180],[180,210,200],[25,35,200]];
 const cor=(h,s,v)=>{s/=255;const f=n=>{const k=(n+h/60)%6;return 255*v*(1-s*Math.max(0,Math.min(k,4-k,1)))};return[f(5),f(3),f(1)]};
 const css=c=>`rgb(${c.map(Math.round)})`;
-document.getElementById('paletas').innerHTML=P.map(p=>`<li><i style="background:linear-gradient(${css(cor(p[0],p[2],1))},${css(cor(p[1],p[2],1))})"></i>${p[3]}</li>`).join('');
+document.getElementById('paletas').innerHTML=P.map((p,i)=>`<li><i style="background:linear-gradient(${css(cor(p[0],p[2],1))},${css(cor(p[1],p[2],1))})"></i>${CORES[i]}</li>`).join('');
 const b=document.getElementById('onda'),c=document.getElementById('tela'),x=c.getContext('2d'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let ligado=false,t0=0;
 function led(i,t){const T=6000,F=1500,n=Math.floor(t/T)%7,a=P[n],d=P[(n+1)%7],f=Math.max(0,(t%T-(T-F))/F),v=calmo?.9:.72+.28*Math.sin(t/300+i*.5),u=i/16;
@@ -155,7 +163,7 @@ function pinta(agora){if(!ligado)return;const t=Math.max(0,agora-t0);
  x.globalCompositeOperation='destination-in';const m=x.createLinearGradient(20,0,72,0);m.addColorStop(0,'transparent');m.addColorStop(1,'#000');x.fillStyle=m;x.fillRect(0,0,92,88);
  x.globalCompositeOperation='destination-over';x.fillStyle=e;x.fillRect(0,0,92,88);
  requestAnimationFrame(pinta)}
-b.onclick=()=>{ligado=!ligado;b.setAttribute('aria-pressed',ligado);b.textContent=ligado?'Voltar à luz branca':'Ligar a wave light';c.classList.toggle('on',ligado);if(ligado){t0=performance.now();requestAnimationFrame(pinta)}};
+b.onclick=()=>{ligado=!ligado;b.setAttribute('aria-pressed',ligado);b.textContent=ligado?"Voltar à luz branca":"Ver a luz colorida";c.classList.toggle('on',ligado);if(ligado){t0=performance.now();requestAnimationFrame(pinta)}};
 if(location.hash==='#onda')b.click();
 </script>
 </body>

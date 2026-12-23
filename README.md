@@ -4,7 +4,7 @@ Candeeiro de ambiente impresso em 3D, com luz branca e colorida, controlado com 
 
 ![Candeeiro LANT aceso sobre uma mesa de madeira](docs/fotos/lant-aceso.jpg)
 
-Página do projeto: <https://pedrocandeias.github.io/lant/>
+Página do projeto: [português](https://pedrocandeias.github.io/lant/) e [inglês](https://pedrocandeias.github.io/lant/en.html)
 
 ## O projeto
 
@@ -111,10 +111,12 @@ firmware/     programa do ESP32
 modelos-3d/   stl (para imprimir) e cad (FreeCAD, STEP e o script que gera o modelo)
 pcb/          projeto KiCad, lista de componentes e ficheiros de fabrico
 docs/         fotografias, renders e circuito
-index.html    página do projeto
+pagina/       textos (JSON), modelo e script que gera index.html e en.html
 ```
 
-O modelo gera-se com `freecad modelos-3d/cad/gerar_modelo.py`. As medidas principais estão no início do script. A folha "Parametros" do FCStd é só de consulta.
+Para mudar a página, edita `pagina/textos.*.json` e corre `python3 pagina/gerar.py`.
+
+O modelo 3D gera-se com `freecad modelos-3d/cad/gerar_modelo.py`. As medidas principais estão no início do script. A folha "Parametros" do FCStd é só de consulta.
 
 ## Licença
 

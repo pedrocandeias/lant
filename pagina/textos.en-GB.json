@@ -1,0 +1,164 @@
+{
+  "idioma": "en-GB",
+  "pagina": {
+    "titulo": "LANT · A 3D-printed table lamp",
+    "descricao": "LANT is a 3D-printed table lamp you can take apart without tools. Touch the base to switch between steady white light and a wave of colour."
+  },
+  "abertura": {
+    "titulo": "LANT",
+    "texto": "I designed and 3D-printed LANT, a battery-powered table lamp you can take apart without tools.",
+    "botao_cores": "See the colours change",
+    "botao_branco": "Back to white light",
+    "nota": "The colours change faster in this preview than they do on the lamp.",
+    "alt": "LANT on a wooden table, with soft white light shining through its ridged shade."
+  },
+  "pecas": {
+    "titulo": "How to take LANT apart",
+    "paragrafos": [
+      "Start by unscrewing the white shade. The 24 vertical ridges give you a better grip as you turn it.",
+      "Next, twist the green ring that connects the shade to the base. Lift it off to reach the battery and the other components.",
+      "If a printed part breaks, you can simply print a replacement."
+    ],
+    "alt": "LANT taken apart. From top to bottom, the white shade, green ring, ESP32 board, board mount and base with the battery inside."
+  },
+  "luz": {
+    "titulo": "White light or a wave of colour?",
+    "introducao": "The white shade softens the light from the LEDs. Touch the metal point on the base to switch between the two modes.",
+    "modos": [
+      {
+        "titulo": "White light",
+        "descricao": "LANT always comes on with a steady white light."
+      },
+      {
+        "titulo": "Wave Light",
+        "descricao": "I programmed the 17 LEDs to brighten and dim in sequence, so a wave of light seems to travel across the shade."
+      }
+    ],
+    "legenda": "LANT cycles through seven colour combinations. Each one lasts 40 seconds, then fades into the next over three seconds.",
+    "cores": [
+      "Aqua",
+      "Yellow",
+      "Green",
+      "Pink",
+      "Violet",
+      "Blue",
+      "Orange"
+    ]
+  },
+  "testes": {
+    "titulo": "What I learnt from testing",
+    "paragrafos": [
+      "I asked eight people to put the prototype together and try it out. All eight completed every task. Six preferred Wave Light.",
+      "I want to make it easier to line up the threads when you screw the shade onto the ring. I’d also like to add more colour combinations."
+    ],
+    "resultados": {
+      "titulo": "Test results",
+      "itens": [
+        "Average System Usability Scale (SUS) score — 94.1 out of 100.",
+        "Median time to screw the shade on — 20 seconds.",
+        "Median time to take the shade off — 18.5 seconds."
+      ]
+    },
+    "alt": "The four 3D-printed parts, from left to right — the shade, connecting ring, base and ESP32 mount."
+  },
+  "circuito": {
+    "titulo": "Inside the lamp",
+    "paragrafos": [
+      "The base houses the battery, the on/off switch and the USB-C charging port. Two upright posts hold the LED strip in place.",
+      "The ESP32 board senses your touch on the base and controls the colour and brightness of the LEDs. It can also receive commands from your phone over Bluetooth."
+    ],
+    "alt_diagrama": "Wiring diagram showing how the battery, charging module, switch, voltage converter, ESP32 board and LED strip connect to one another.",
+    "alt_placa": "3D model of the LANT circuit board showing the connectors for the electronic components."
+  },
+  "montagem": {
+    "titulo": "Build your own LANT",
+    "dimensoes": "The lamp is 20 cm tall and 16 cm in diameter.",
+    "passos": [
+      {
+        "titulo": "Print the four parts",
+        "texto": "Use white PLA or white PHA for the shade and PETG for the base, connecting ring and ESP32 mount. The file for the ring is called alongamento.stl. The base, with a hole for the touch point, is base-toque.stl."
+      },
+      {
+        "titulo": "Program the ESP32",
+        "texto": "In the Arduino IDE, install ESP32 board support and the Adafruit NeoPixel library. Open lant.ino, select DOIT ESP32 DEVKIT V1 and upload the program."
+      },
+      {
+        "titulo": "Set up the circuit",
+        "texto": "Before connecting the ESP32 board or the LED strip, set the output of the MT3608 converter to 5.0 V and check it with a multimeter. Then follow the wiring diagram to connect the components."
+      },
+      {
+        "titulo": "Assemble the base",
+        "texto": "Fasten the touch screw to the base and wire it to pin D32 on the ESP32 board through the 1 kΩ resistor. Stick the LED strip to the two upright posts. Fit the battery holder, charging module and switch into the base. Place the ESP32 board in its mount and fit the assembly into the base."
+      },
+      {
+        "titulo": "Fit the shade",
+        "texto": "Place the connecting ring on the base and twist it until all four tabs lock into place. Screw the shade onto the ring."
+      }
+    ],
+    "cuidados": {
+      "titulo": "Battery safety",
+      "texto": "Before fitting the 18650 battery, check which way the positive and negative terminals should face. Switch the lamp off before charging it and never leave it unattended while it charges."
+    },
+    "bluetooth": {
+      "titulo": "Switch modes from your phone",
+      "texto": "Pair your phone with ESP32Lamp. Open a Bluetooth serial terminal app and connect to the lamp. Send 1 to switch to Wave Light. Send 1 again to return to white light."
+    },
+    "ficheiros": [
+      {
+        "texto": "Parts for 3D printing (STL)",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/modelos-3d/stl"
+      },
+      {
+        "texto": "3D model (FreeCAD and STEP)",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/modelos-3d/cad"
+      },
+      {
+        "texto": "Circuit diagram (PDF)",
+        "url": "https://github.com/pedrocandeias/lant/blob/main/docs/circuito/esquema.pdf"
+      },
+      {
+        "texto": "Circuit board files (KiCad and Gerber) and parts list",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/pcb"
+      },
+      {
+        "texto": "ESP32 firmware",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/firmware/lant"
+      }
+    ]
+  },
+  "rodape": {
+    "autoria": "LANT by Pedro Candeias.",
+    "licenca": {
+      "texto": "Creative Commons Attribution 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/deed.en"
+    },
+    "repositorio": {
+      "texto": "View the project on GitHub",
+      "url": "https://github.com/pedrocandeias/lant"
+    }
+  },
+  "toque": {
+    "titulo": "Touch it to change the light",
+    "gestos": [
+      [
+        "Short touch",
+        "Turns LANT on. If it’s already on, switches between white light and Wave Light."
+      ],
+      [
+        "Long touch, one second",
+        "Turns the light off."
+      ]
+    ],
+    "paragrafos": [
+      "The touch point is a metal screw that the ESP32 board uses as a sensor. I added it after the prototype and still need to test it on the lamp.",
+      "When you turn the light off by touch, the board stays on and keeps using the battery. To switch LANT off completely, use the on/off switch."
+    ],
+    "alt": "The green LANT base with the on/off switch and, to its right, the brass touch point."
+  },
+  "navegacao": {
+    "ficheiros": "Project files",
+    "projetos": "All projects",
+    "projetos_url": "https://pedrocandeias.github.io/en.html",
+    "idioma": "Language"
+  }
+}

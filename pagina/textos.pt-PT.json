@@ -1,0 +1,164 @@
+{
+  "idioma": "pt-PT",
+  "pagina": {
+    "titulo": "LANT · Candeeiro de mesa impresso em 3D",
+    "descricao": "O LANT é um candeeiro de mesa impresso em 3D. Desmonta-se sem ferramentas e permite alternar entre luz branca e luz colorida com um toque na base."
+  },
+  "abertura": {
+    "titulo": "LANT",
+    "texto": "O LANT é um candeeiro de mesa que desenhei e imprimi em 3D. Funciona a bateria e desmonta-se sem ferramentas.",
+    "botao_cores": "Ver a luz colorida",
+    "botao_branco": "Voltar à luz branca",
+    "nota": "Nesta simulação, as cores mudam mais depressa do que no candeeiro.",
+    "alt": "O LANT aceso sobre uma mesa de madeira. A luz branca atravessa o abajur ondulado e ilumina a mesa."
+  },
+  "pecas": {
+    "titulo": "Como se abre o LANT?",
+    "paragrafos": [
+      "Começa por desenroscar o abajur branco. As 24 ondulações verticais ajudam a segurá-lo enquanto o rodas.",
+      "Depois, roda o anel verde que une o abajur à base. Assim que o retiras, tens acesso à bateria e aos restantes componentes.",
+      "Se uma das peças impressas se partir, basta voltar a imprimi-la."
+    ],
+    "alt": "O LANT desmontado. De cima para baixo, veem-se o abajur branco, o anel verde, a placa ESP32, o suporte e a base com a bateria."
+  },
+  "luz": {
+    "titulo": "Luz branca ou luz colorida?",
+    "introducao": "O abajur branco suaviza a luz dos LED. Para escolheres entre os dois modos, toca no ponto metálico da base.",
+    "modos": [
+      {
+        "titulo": "Luz branca",
+        "descricao": "Quando ligas o LANT, a luz é branca e mantém-se constante."
+      },
+      {
+        "titulo": "Luz colorida (Wave Light)",
+        "descricao": "A luz parece percorrer o abajur como uma onda. Para criar esse efeito, programei os 17 LED para variarem de intensidade em sequência."
+      }
+    ],
+    "legenda": "O LANT percorre sete combinações de cores. Cada uma dura 40 segundos e a transição para a seguinte demora três segundos.",
+    "cores": [
+      "Verde-água",
+      "Amarelo",
+      "Verde",
+      "Rosa",
+      "Violeta",
+      "Azul",
+      "Laranja"
+    ]
+  },
+  "testes": {
+    "titulo": "O que aprendi com os testes",
+    "paragrafos": [
+      "Pedi a oito pessoas que montassem e usassem o protótipo. Todas concluíram as tarefas e seis preferiram a luz colorida.",
+      "Quero melhorar o encaixe do abajur para que seja mais fácil acertar com a rosca à primeira. Também quero acrescentar novas combinações de cores."
+    ],
+    "resultados": {
+      "titulo": "Resultados dos testes",
+      "itens": [
+        "Pontuação média no questionário de usabilidade (SUS) — 94,1 em 100.",
+        "Tempo mediano para enroscar o abajur — 20 segundos.",
+        "Tempo mediano para retirar o abajur — 18,5 segundos."
+      ]
+    },
+    "alt": "Da esquerda para a direita, as quatro peças impressas em 3D são o abajur, o anel de ligação, a base e o suporte da placa ESP32."
+  },
+  "circuito": {
+    "titulo": "Por dentro do candeeiro",
+    "paragrafos": [
+      "Na base ficam a bateria, o interruptor e a entrada USB-C para carregar o candeeiro. Duas hastes verticais seguram a fita de LED.",
+      "A placa ESP32 deteta o toque na base e controla a cor e a intensidade da luz. Também pode receber comandos do telemóvel por Bluetooth."
+    ],
+    "alt_diagrama": "Esquema das ligações entre a bateria, o módulo de carga, o interruptor, o conversor de tensão, a placa ESP32 e a fita de LED.",
+    "alt_placa": "Modelo 3D da placa de ligação do LANT, com os conectores para os componentes eletrónicos."
+  },
+  "montagem": {
+    "titulo": "Como construir um LANT",
+    "dimensoes": "O candeeiro mede 20 cm de altura e 16 cm de diâmetro.",
+    "passos": [
+      {
+        "titulo": "Imprime as quatro peças",
+        "texto": "Usa PLA ou PHA branco para o abajur e PETG para a base, o anel de ligação e o suporte da placa ESP32. O ficheiro do anel chama-se alongamento.stl e o da base, já com o furo para o ponto de toque, base-toque.stl."
+      },
+      {
+        "titulo": "Programa a placa ESP32",
+        "texto": "No Arduino IDE, instala o suporte para placas ESP32 e a biblioteca Adafruit NeoPixel. Abre o ficheiro lant.ino, seleciona a placa DOIT ESP32 DEVKIT V1 e carrega o programa."
+      },
+      {
+        "titulo": "Prepara o circuito",
+        "texto": "Antes de ligares a placa ESP32 e a fita de LED, regula a saída do conversor MT3608 para 5,0 V e confirma a tensão com um multímetro. Segue o esquema de ligações."
+      },
+      {
+        "titulo": "Monta a base",
+        "texto": "Aperta o parafuso de toque na base e liga-o ao pino D32 da placa ESP32, com a resistência de 1 kΩ. Cola a fita de LED às duas hastes. Encaixa na base o suporte da bateria, o módulo de carga e o interruptor. Coloca a placa ESP32 no respetivo suporte e encaixa o conjunto na base."
+      },
+      {
+        "titulo": "Fecha o candeeiro",
+        "texto": "Encaixa o anel de ligação na base e roda-o até ficar preso nas quatro patilhas. Por fim, enrosca o abajur no anel."
+      }
+    ],
+    "cuidados": {
+      "titulo": "Cuidados com a bateria",
+      "texto": "Confirma a posição dos polos positivo e negativo antes de colocares a bateria 18650. Desliga o candeeiro para o carregar e mantém-no sob vigilância durante a carga."
+    },
+    "bluetooth": {
+      "titulo": "Como mudar a luz pelo telemóvel",
+      "texto": "Emparelha o telemóvel com o dispositivo ESP32Lamp. Abre uma aplicação de terminal Bluetooth série e liga-te ao candeeiro. Envia 1 para ativar a luz colorida e volta a enviar 1 para regressar à luz branca."
+    },
+    "ficheiros": [
+      {
+        "texto": "Peças para impressão 3D (STL)",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/modelos-3d/stl"
+      },
+      {
+        "texto": "Modelo 3D (FreeCAD e STEP)",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/modelos-3d/cad"
+      },
+      {
+        "texto": "Esquema elétrico (PDF)",
+        "url": "https://github.com/pedrocandeias/lant/blob/main/docs/circuito/esquema.pdf"
+      },
+      {
+        "texto": "Placa de circuito impresso (KiCad e Gerber) e lista de componentes",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/pcb"
+      },
+      {
+        "texto": "Programa para o ESP32",
+        "url": "https://github.com/pedrocandeias/lant/tree/main/firmware/lant"
+      }
+    ]
+  },
+  "rodape": {
+    "autoria": "LANT, de Pedro Candeias.",
+    "licenca": {
+      "texto": "Creative Commons Atribuição 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/deed.pt"
+    },
+    "repositorio": {
+      "texto": "Ver o projeto no GitHub",
+      "url": "https://github.com/pedrocandeias/lant"
+    }
+  },
+  "toque": {
+    "titulo": "Um toque para mudar a luz",
+    "gestos": [
+      [
+        "Toque curto",
+        "Acende o LANT. Se já estiver aceso, muda entre a luz branca e a luz colorida."
+      ],
+      [
+        "Toque longo, de um segundo",
+        "Apaga a luz."
+      ]
+    ],
+    "paragrafos": [
+      "O ponto de toque é um parafuso metálico que a placa ESP32 usa como sensor. Acrescentei-o depois do protótipo e ainda falta testá-lo no candeeiro.",
+      "Quando apagas a luz com um toque, a placa continua ligada e a gastar bateria. Para desligar o LANT por completo, usa o interruptor."
+    ],
+    "alt": "Base verde do LANT com o interruptor e, à direita, o ponto de toque em latão."
+  },
+  "navegacao": {
+    "ficheiros": "Ficheiros do projeto",
+    "projetos": "Todos os projetos",
+    "projetos_url": "https://pedrocandeias.github.io/",
+    "idioma": "Idioma"
+  }
+}
