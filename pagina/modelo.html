@@ -58,9 +58,13 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
 .aviso{border-left:.4rem solid var(--madeira);padding:.2rem 0 .2rem 1.3rem;margin-top:1.8rem}
 .montar{background:#fff}
-.montar ol{padding-left:1.4rem;margin:0;max-width:66ch}
-.montar ol li{padding:0 0 1.4rem .5rem}
-.montar ol li::marker{font-weight:600;color:var(--petroleo)}
+.app{padding-top:0}
+.app .construir{margin-top:auto;grid-template-columns:1fr 1fr}
+.descarregar{display:inline-block;margin:.5rem 0;background:var(--petroleo);color:#fff;font-weight:600;text-decoration:none;border-radius:2rem;padding:.8rem 1.5rem}
+.descarregar:hover{background:var(--tinta)}
+.construir ol{padding-left:1.4rem;margin:0;max-width:66ch}
+.construir ol li{padding:0 0 1.4rem .5rem}
+.construir ol li::marker{font-weight:600;color:var(--petroleo)}
 .ficheiros{list-style:none;padding:0}
 .ficheiros li{padding:.4rem 0}
 .resultados{margin-top:2rem}
@@ -74,7 +78,7 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 code{font-size:.95em}
 footer{background:var(--noite);color:#d5dbd9}
 footer p+p{margin-top:.7rem}
-@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos,.construir{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
+@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos,.construir,.app .construir{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto canvas{transition:none}}
 </style>
 </head>
@@ -107,6 +111,13 @@ footer p+p{margin-top:.7rem}
 {{toque.p}}</div>
 <img src="docs/renders/toque.jpg" width="1536" height="1024" loading="lazy" alt="{{toque.alt}}">
 </div></section>
+<section class="faixa app" id="app"><div class="dentro construir">
+<div class="corrido"><h2>{{app.titulo}}</h2>
+<p>{{app.texto}}</p>
+<p><a class="descarregar" href="app/LANT.apk" download>{{app.botao}}</a></p>
+<p>{{app.nota}}</p></div>
+<ol>{{app_passos}}</ol>
+</div></section>
 <section class="faixa montar"><div class="dentro duas">
 <div class="corrido"><h2>{{testes.titulo}}</h2>
 {{testes.p}}
@@ -126,7 +137,6 @@ footer p+p{margin-top:.7rem}
 <ol>{{passos}}</ol>
 <div class="lado">
 <div class="aviso"><h3>{{montagem.cuidados.titulo}}</h3><p>{{montagem.cuidados.texto}}</p></div>
-<div><h3>{{montagem.bluetooth.titulo}}</h3><p>{{montagem.bluetooth.texto}}</p></div>
 <div><h3>{{ficheiros_titulo}}</h3><ul class="ficheiros">{{ficheiros}}</ul></div>
 </div></div></div></section>
 </main>

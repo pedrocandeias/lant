@@ -1,9 +1,10 @@
-# Material original, só local (relatório, fotografias de participantes, APK)
+# Material original, só local (relatório, fotografias de participantes, chave da app)
 _arquivo/
 
 # Credenciais e pacotes assinados
 .env
 *.apk
+!app/LANT.apk
 *.keystore
 
 # Compilação e sistema

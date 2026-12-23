@@ -58,9 +58,13 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
 .aviso{border-left:.4rem solid var(--madeira);padding:.2rem 0 .2rem 1.3rem;margin-top:1.8rem}
 .montar{background:#fff}
-.montar ol{padding-left:1.4rem;margin:0;max-width:66ch}
-.montar ol li{padding:0 0 1.4rem .5rem}
-.montar ol li::marker{font-weight:600;color:var(--petroleo)}
+.app{padding-top:0}
+.app .construir{margin-top:auto;grid-template-columns:1fr 1fr}
+.descarregar{display:inline-block;margin:.5rem 0;background:var(--petroleo);color:#fff;font-weight:600;text-decoration:none;border-radius:2rem;padding:.8rem 1.5rem}
+.descarregar:hover{background:var(--tinta)}
+.construir ol{padding-left:1.4rem;margin:0;max-width:66ch}
+.construir ol li{padding:0 0 1.4rem .5rem}
+.construir ol li::marker{font-weight:600;color:var(--petroleo)}
 .ficheiros{list-style:none;padding:0}
 .ficheiros li{padding:.4rem 0}
 .resultados{margin-top:2rem}
@@ -74,7 +78,7 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 code{font-size:.95em}
 footer{background:var(--noite);color:#d5dbd9}
 footer p+p{margin-top:.7rem}
-@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos,.construir{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
+@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos,.construir,.app .construir{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto canvas{transition:none}}
 </style>
 </head>
@@ -110,6 +114,17 @@ footer p+p{margin-top:.7rem}
 <p>When you turn the light off by touch, the board stays on and keeps using the battery. To switch LANT off completely, use the on/off switch.</p></div>
 <img src="docs/renders/toque.jpg" width="1536" height="1024" loading="lazy" alt="The green LANT base with the on/off switch and, to its right, the brass touch point.">
 </div></section>
+<section class="faixa app" id="app"><div class="dentro construir">
+<div class="corrido"><h2>How to use the phone app</h2>
+<p>You can also change the light from an Android phone over Bluetooth. The app doesn’t ask you to sign up or enter an email address.</p>
+<p><a class="descarregar" href="app/LANT.apk" download>Download the app (APK, 3.8 MB)</a></p>
+<p>The app mentions a slider for adjusting the brightness, but that feature isn’t available. If you change the light by touching the base, the label on the app’s button may be the wrong way round. The button still works.</p></div>
+<ol><li><h3>Turn LANT on</h3><p>Flip the switch on the base and wait for the white light.</p></li>
+<li><h3>Pair your phone</h3><p>In your Bluetooth settings, find <strong>ESP32Lamp</strong> and pair with it. You only need to do this once.</p></li>
+<li><h3>Install the app</h3><p>Download the file and open it. The app isn’t on the Play Store, so Android will ask for permission to install it.</p></li>
+<li><h3>Connect to the lamp</h3><p>Open the app, tap “Connect to device” and choose <strong>ESP32Lamp</strong>. If your phone asks for access to Bluetooth or nearby devices, allow it.</p></li>
+<li><h3>Change the light</h3><p>Tap “Start mood light” to see Wave Light and “End Wave” to go back to white light.</p></li></ol>
+</div></section>
 <section class="faixa montar"><div class="dentro duas">
 <div class="corrido"><h2>What I learnt from testing</h2>
 <p>I asked eight people to put the prototype together and try it out. All eight completed every task. Six preferred Wave Light.</p>
@@ -135,7 +150,6 @@ footer p+p{margin-top:.7rem}
 <li><h3>Fit the shade</h3><p>Place the connecting ring on the base and twist it until all four tabs lock into place. Screw the shade onto the ring.</p></li></ol>
 <div class="lado">
 <div class="aviso"><h3>Battery safety</h3><p>Before fitting the 18650 battery, check which way the positive and negative terminals should face. Switch the lamp off before charging it and never leave it unattended while it charges.</p></div>
-<div><h3>Switch modes from your phone</h3><p>Pair your phone with <strong>ESP32Lamp</strong>. Open a Bluetooth serial terminal app and connect to the lamp. Send 1 to switch to Wave Light. Send 1 again to return to white light.</p></div>
 <div><h3>Project files</h3><ul class="ficheiros"><li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/stl">Parts for 3D printing (STL)</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/cad">3D model (FreeCAD and STEP)</a></li><li><a href="https://github.com/pedrocandeias/lant/blob/main/docs/circuito/esquema.pdf">Circuit diagram (PDF)</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/pcb">Circuit board files (KiCad and Gerber) and parts list</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/firmware/lant">ESP32 firmware</a></li></ul></div>
 </div></div></div></section>
 </main>

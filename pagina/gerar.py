@@ -23,6 +23,7 @@ for lingua, ficheiro, _, _, diagrama in PAGINAS:
         'gestos': ''.join(f'<dt>{txt(a)}</dt><dd>{txt(b)}</dd>' for a, b in d['toque']['gestos']),
         'resultados': ''.join('<div><dt>{}</dt><dd>{}</dd></div>'.format(*(txt(x) for x in i.rstrip('.').split(' — '))) for i in d['testes']['resultados']['itens']),
         'passos': '\n'.join(f'<li><h3>{txt(p["titulo"])}</h3><p>{txt(p["texto"])}</p></li>' for p in d['montagem']['passos']),
+        'app_passos': '\n'.join(f'<li><h3>{txt(a)}</h3><p>{txt(b)}</p></li>' for a, b in d['app']['passos']),
         'ficheiros': ''.join(f'<li><a href="{f["url"]}">{txt(f["texto"])}</a></li>' for f in d['montagem']['ficheiros']),
         'ficheiros_titulo': txt(d['navegacao']['ficheiros']),
         'cores_js': js(d['luz']['cores']), 'branco_js': js(d['abertura']['botao_branco']), 'cores_btn_js': js(d['abertura']['botao_cores']),

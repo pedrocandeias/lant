@@ -58,9 +58,13 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 .duas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
 .aviso{border-left:.4rem solid var(--madeira);padding:.2rem 0 .2rem 1.3rem;margin-top:1.8rem}
 .montar{background:#fff}
-.montar ol{padding-left:1.4rem;margin:0;max-width:66ch}
-.montar ol li{padding:0 0 1.4rem .5rem}
-.montar ol li::marker{font-weight:600;color:var(--petroleo)}
+.app{padding-top:0}
+.app .construir{margin-top:auto;grid-template-columns:1fr 1fr}
+.descarregar{display:inline-block;margin:.5rem 0;background:var(--petroleo);color:#fff;font-weight:600;text-decoration:none;border-radius:2rem;padding:.8rem 1.5rem}
+.descarregar:hover{background:var(--tinta)}
+.construir ol{padding-left:1.4rem;margin:0;max-width:66ch}
+.construir ol li{padding:0 0 1.4rem .5rem}
+.construir ol li::marker{font-weight:600;color:var(--petroleo)}
 .ficheiros{list-style:none;padding:0}
 .ficheiros li{padding:.4rem 0}
 .resultados{margin-top:2rem}
@@ -74,7 +78,7 @@ button[aria-pressed=true]{background:var(--petroleo-claro)}
 code{font-size:.95em}
 footer{background:var(--noite);color:#d5dbd9}
 footer p+p{margin-top:.7rem}
-@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos,.construir{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
+@media(max-width:820px){.abertura .dentro,.pecas,.duas,.modos,.construir,.app .construir{grid-template-columns:1fr}.foto{order:-1}.foto::after{background:linear-gradient(0deg,var(--noite),transparent 12%)}.texto{padding:1rem 1.25rem 3rem}.paletas{grid-template-columns:repeat(4,1fr);row-gap:1.5rem}.paletas i{height:7rem}.circuito figure.larga{overflow-x:auto}.circuito figure.larga img{width:46rem;max-width:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.foto canvas{transition:none}}
 </style>
 </head>
@@ -110,6 +114,17 @@ footer p+p{margin-top:.7rem}
 <p>Quando apagas a luz com um toque, a placa continua ligada e a gastar bateria. Para desligar o LANT por completo, usa o interruptor.</p></div>
 <img src="docs/renders/toque.jpg" width="1536" height="1024" loading="lazy" alt="Base verde do LANT com o interruptor e, à direita, o ponto de toque em latão.">
 </div></section>
+<section class="faixa app" id="app"><div class="dentro construir">
+<div class="corrido"><h2>Como usar a app no telemóvel</h2>
+<p>Também podes mudar a luz a partir de um telemóvel Android, por Bluetooth. A app não pede registo nem email.</p>
+<p><a class="descarregar" href="app/LANT.apk" download>Descarregar a app (APK, 3,8 MB)</a></p>
+<p>A app está em inglês e menciona um cursor para regular a intensidade, mas essa função não está disponível. Se mudares a luz com um toque na base, o texto do botão da app pode ficar trocado. O botão continua a funcionar.</p></div>
+<ol><li><h3>Acende o LANT</h3><p>Liga o interruptor da base e espera que a luz branca acenda.</p></li>
+<li><h3>Emparelha o telemóvel</h3><p>Nas definições de Bluetooth, procura o dispositivo <strong>ESP32Lamp</strong> e emparelha-o. Só precisas de o fazer uma vez.</p></li>
+<li><h3>Instala a app</h3><p>Descarrega o ficheiro e abre-o. Como a app não vem da Play Store, o Android pede-te autorização para a instalar.</p></li>
+<li><h3>Liga a app ao candeeiro</h3><p>Abre a app, toca em «Connect to device» e escolhe <strong>ESP32Lamp</strong>. Se o telemóvel pedir acesso ao Bluetooth ou a dispositivos próximos, aceita.</p></li>
+<li><h3>Muda a luz</h3><p>Toca em «Start mood light» para veres a luz colorida e em «End Wave» para voltares à luz branca.</p></li></ol>
+</div></section>
 <section class="faixa montar"><div class="dentro duas">
 <div class="corrido"><h2>O que aprendi com os testes</h2>
 <p>Pedi a oito pessoas que montassem e usassem o protótipo. Todas concluíram as tarefas e seis preferiram a luz colorida.</p>
@@ -135,7 +150,6 @@ footer p+p{margin-top:.7rem}
 <li><h3>Fecha o candeeiro</h3><p>Encaixa o anel de ligação na base e roda-o até ficar preso nas quatro patilhas. Por fim, enrosca o abajur no anel.</p></li></ol>
 <div class="lado">
 <div class="aviso"><h3>Cuidados com a bateria</h3><p>Confirma a posição dos polos positivo e negativo antes de colocares a bateria 18650. Desliga o candeeiro para o carregar e mantém-no sob vigilância durante a carga.</p></div>
-<div><h3>Como mudar a luz pelo telemóvel</h3><p>Emparelha o telemóvel com o dispositivo <strong>ESP32Lamp</strong>. Abre uma aplicação de terminal Bluetooth série e liga-te ao candeeiro. Envia 1 para ativar a luz colorida e volta a enviar 1 para regressar à luz branca.</p></div>
 <div><h3>Ficheiros do projeto</h3><ul class="ficheiros"><li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/stl">Peças para impressão 3D (STL)</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/modelos-3d/cad">Modelo 3D (FreeCAD e STEP)</a></li><li><a href="https://github.com/pedrocandeias/lant/blob/main/docs/circuito/esquema.pdf">Esquema elétrico (PDF)</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/pcb">Placa de circuito impresso (KiCad e Gerber) e lista de componentes</a></li><li><a href="https://github.com/pedrocandeias/lant/tree/main/firmware/lant">Programa para o ESP32</a></li></ul></div>
 </div></div></div></section>
 </main>

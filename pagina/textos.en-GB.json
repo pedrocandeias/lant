@@ -99,10 +99,6 @@
       "titulo": "Battery safety",
       "texto": "Before fitting the 18650 battery, check which way the positive and negative terminals should face. Switch the lamp off before charging it and never leave it unattended while it charges."
     },
-    "bluetooth": {
-      "titulo": "Switch modes from your phone",
-      "texto": "Pair your phone with ESP32Lamp. Open a Bluetooth serial terminal app and connect to the lamp. Send 1 to switch to Wave Light. Send 1 again to return to white light."
-    },
     "ficheiros": [
       {
         "texto": "Parts for 3D printing (STL)",
@@ -154,6 +150,34 @@
       "When you turn the light off by touch, the board stays on and keeps using the battery. To switch LANT off completely, use the on/off switch."
     ],
     "alt": "The green LANT base with the on/off switch and, to its right, the brass touch point."
+  },
+  "app": {
+    "titulo": "How to use the phone app",
+    "texto": "You can also change the light from an Android phone over Bluetooth. The app doesn’t ask you to sign up or enter an email address.",
+    "botao": "Download the app (APK, 3.8 MB)",
+    "passos": [
+      [
+        "Turn LANT on",
+        "Flip the switch on the base and wait for the white light."
+      ],
+      [
+        "Pair your phone",
+        "In your Bluetooth settings, find ESP32Lamp and pair with it. You only need to do this once."
+      ],
+      [
+        "Install the app",
+        "Download the file and open it. The app isn’t on the Play Store, so Android will ask for permission to install it."
+      ],
+      [
+        "Connect to the lamp",
+        "Open the app, tap “Connect to device” and choose ESP32Lamp. If your phone asks for access to Bluetooth or nearby devices, allow it."
+      ],
+      [
+        "Change the light",
+        "Tap “Start mood light” to see Wave Light and “End Wave” to go back to white light."
+      ]
+    ],
+    "nota": "The app mentions a slider for adjusting the brightness, but that feature isn’t available. If you change the light by touching the base, the label on the app’s button may be the wrong way round. The button still works."
   },
   "navegacao": {
     "ficheiros": "Project files",

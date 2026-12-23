@@ -98,6 +98,20 @@ O Bluetooth é opcional: depois de emparelhar com **ESP32Lamp**, o carácter `1`
 
 `firmware/testes/toque/` tem uma experiência anterior, com sensor de toque.
 
+## App para Android
+
+[`app/LANT.apk`](app/LANT.apk) muda a luz a partir do telemóvel, por Bluetooth. Não pede registo nem email.
+
+1. **Acende o LANT.** Liga o interruptor da base e espera que a luz branca acenda.
+2. **Emparelha o telemóvel.** Nas definições de Bluetooth, procura o dispositivo ESP32Lamp e emparelha-o. Só precisas de o fazer uma vez.
+3. **Instala a app.** Descarrega o ficheiro e abre-o. Como a app não vem da Play Store, o Android pede-te autorização para a instalar.
+4. **Liga a app ao candeeiro.** Abre a app, toca em «Connect to device» e escolhe ESP32Lamp. Se o telemóvel pedir acesso ao Bluetooth ou a dispositivos próximos, aceita.
+5. **Muda a luz.** Toca em «Start mood light» para veres a luz colorida e em «End Wave» para voltares à luz branca.
+
+A app está em inglês e menciona um cursor para regular a intensidade, mas essa função não está disponível. Se mudares a luz com um toque na base, o texto do botão da app pode ficar trocado. O botão continua a funcionar.
+
+A app foi feita no MIT App Inventor e está assinada com uma chave própria do projeto (`CN=LANT`). Se tiveres uma versão anterior instalada, desinstala-a primeiro, porque a assinatura mudou. Para a distribuíres com a tua assinatura, usa `apksigner sign --ks a-tua-chave.p12 LANT.apk`.
+
 ## Montagem
 
 1. Imprime as quatro peças.
@@ -114,6 +128,7 @@ O Bluetooth é opcional: depois de emparelhar com **ESP32Lamp**, o carácter `1`
 ```
 firmware/     programa do ESP32
 modelos-3d/   stl (para imprimir) e cad (FreeCAD, STEP e o script que gera o modelo)
+app/          app para Android
 pcb/          projeto KiCad, lista de componentes e ficheiros de fabrico
 docs/         fotografias, renders e circuito
 pagina/       textos (JSON), modelo e script que gera index.html e en.html

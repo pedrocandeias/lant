@@ -99,10 +99,6 @@
       "titulo": "Cuidados com a bateria",
       "texto": "Confirma a posição dos polos positivo e negativo antes de colocares a bateria 18650. Desliga o candeeiro para o carregar e mantém-no sob vigilância durante a carga."
     },
-    "bluetooth": {
-      "titulo": "Como mudar a luz pelo telemóvel",
-      "texto": "Emparelha o telemóvel com o dispositivo ESP32Lamp. Abre uma aplicação de terminal Bluetooth série e liga-te ao candeeiro. Envia 1 para ativar a luz colorida e volta a enviar 1 para regressar à luz branca."
-    },
     "ficheiros": [
       {
         "texto": "Peças para impressão 3D (STL)",
@@ -154,6 +150,34 @@
       "Quando apagas a luz com um toque, a placa continua ligada e a gastar bateria. Para desligar o LANT por completo, usa o interruptor."
     ],
     "alt": "Base verde do LANT com o interruptor e, à direita, o ponto de toque em latão."
+  },
+  "app": {
+    "titulo": "Como usar a app no telemóvel",
+    "texto": "Também podes mudar a luz a partir de um telemóvel Android, por Bluetooth. A app não pede registo nem email.",
+    "botao": "Descarregar a app (APK, 3,8 MB)",
+    "passos": [
+      [
+        "Acende o LANT",
+        "Liga o interruptor da base e espera que a luz branca acenda."
+      ],
+      [
+        "Emparelha o telemóvel",
+        "Nas definições de Bluetooth, procura o dispositivo ESP32Lamp e emparelha-o. Só precisas de o fazer uma vez."
+      ],
+      [
+        "Instala a app",
+        "Descarrega o ficheiro e abre-o. Como a app não vem da Play Store, o Android pede-te autorização para a instalar."
+      ],
+      [
+        "Liga a app ao candeeiro",
+        "Abre a app, toca em «Connect to device» e escolhe ESP32Lamp. Se o telemóvel pedir acesso ao Bluetooth ou a dispositivos próximos, aceita."
+      ],
+      [
+        "Muda a luz",
+        "Toca em «Start mood light» para veres a luz colorida e em «End Wave» para voltares à luz branca."
+      ]
+    ],
+    "nota": "A app está em inglês e menciona um cursor para regular a intensidade, mas essa função não está disponível. Se mudares a luz com um toque na base, o texto do botão da app pode ficar trocado. O botão continua a funcionar."
   },
   "navegacao": {
     "ficheiros": "Ficheiros do projeto",
